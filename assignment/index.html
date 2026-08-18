@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>lino bank</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     APP LOADING SCREEN
+===================================================== -->
+👁️
+<div id="loadingScreen" class="loading-screen">
+    <div class="loading-logo">O</div>
+    <h2>lino bank</h2>
+    <div class="loader"></div>
+</div>
+
+
+<!-- =====================================================
+     AUTHENTICATION
+===================================================== -->
+
+<section id="authScreen" class="auth-screen hidden">
+
+    <div class="auth-container">
+
+        <div class="auth-logo">
+            <span>O</span>
+        </div>
+
+        <h1 id="authTitle">Welcome Back</h1>
+        <p id="authSubtitle">
+            Login to your demo account
+        </p>
+
+        <!-- LOGIN -->
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    id="loginPhone"
+                    placeholder="08012345678"
+                    maxlength="11"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+
+            <button class="primary-btn" type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <!-- REGISTER -->
+
+        <form id="registerForm" class="hidden">
+
+            <div class="two-inputs">
+
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        placeholder="John"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        placeholder="Doe"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com"
+                    required
+                >
+            </div>
+
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    id="registerPhone"
+                    placeholder="08012345678"
+                    maxlength="11"
+                    required
+                >
+            </div>
+
+
+            <div class="two-inputs">
+
+                <div class="input-group">
+                    <label>State</label>
+
+                    <select id="state" required>
+                        <option value="">Select State</option>
+                        <option>Lagos</option>
+                        <option>Abuja</option>
+                        <option>Rivers</option>
+                        <option>Oyo</option>
+                        <option>Enugu</option>
+                        <option>Kano</option>
+                        <option>Delta</option>
+                        <option>Edo</option>
+                        <option>Ebonyi</option>
+                        <option>Imo</option>
+                        <option>Kaduna</option>
+                    </select>
+                </div>
+
+
+                <div class="input-group">
+                    <label>Country</label>
+
+                    <select id="country" required>
+                        <option value="">Select Country</option>
+                        <option>Nigeria</option>
+                        <option>Ghana</option>
+                        <option>Kenya</option>
+                        <option>South Africa</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword" placeholder="Create password" minlength="4" required>
+            </div>
+
+
+            <div class="input-group">
+                <label>Transaction PIN</label>
+                <input type="password" id="transactionPin" placeholder="4-digit PIN maxlength="4" inputmode="numeric" required>
+            </div>
+
+
+            <button class="primary-btn" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="switch-auth">
+            <span id="switchText">
+                Don't have an account?
+            </span>
+
+            <button id="switchAuthBtn">
+                Register
+            </button>
+        </p>
+
+        <div class="demo-warning">
+            <strong>School Project Demo</strong>
+            <br>
+            No real money or banking service is connected.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN APPLICATION
+===================================================== -->
+
+<main id="app" class="app hidden">
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="user-info">
+
+            <div class="avatar" id="userAvatar">
+                U
+            </div>
+
+            <div>
+                <small>Hi,</small>
+                <h2 id="userName">USER</h2>
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button class="icon-button" id="helpBtn">
+                🎧
+            </button>
+
+            <button class="icon-button" id="scanBtn">
+                ⛶
+            </button>
+
+            <button class="notification-button" id="notificationBtn">
+                🔔
+                <span id="notificationCount">3</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <section class="pages">
+
+
+        <!-- =================================================
+             HOME PAGE
+        ================================================= -->
+
+        <section id="homePage" class="page active">
+
+            <!-- BALANCE CARD -->
+
+            <div class="balance-card">
+
+                <div class="balance-top">
+
+                    <span>
+                        🛡️ Available Balance
+                    </span>
+
+                    <button id="toggleBalance">
+                        👁️
+                    </button>
+
+                </div>
+
+
+                <div class="balance-row">
+
+                    <h1 id="balanceAmount">
+                        ₦0.00
+                    </h1>
+
+                    <button class="history-link" id="historyFromBalance">
+                        Transaction History →
+                    </button>
+
+                </div>
+
+
+                <button class="add-money-btn" id="addMoneyBtn">
+                    ＋ Add Money
+                </button>
+
+            </div>
+
+
+            <!-- SALES -->
+
+            <div class="sales-card">
+
+                <div class="sales-icon">
+                    🏪
+                </div>
+
+                <div>
+                    <h3>Business Service - Today's Sales:</h3>
+                    <strong id="salesAmount">
+                        ₦0.00
+                    </strong>
+                </div>
+
+                <span class="arrow">
+                    ›
+                </span>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="quick-actions">
+
+                <button data-action="opay">
+                    <span>👤</span>
+                    <b>To OPay</b>
+                </button>
+
+                <button data-action="bank">
+                    <span>🏦</span>
+                    <b>To Bank</b>
+                </button>
+
+                <button data-action="withdraw">
+                    <span>↗️</span>
+                    <b>Withdraw</b>
+                </button>
+
+            </div>
+
+
+            <!-- EMAIL CARD -->
+
+            <div class="info-card">
+
+                <div class="mail-icon">
+                    📩
+                </div>
+
+                <div>
+                    <h3>Take Control, Stay Informed</h3>
+                    <p>
+                        Add your email, get the latest from OPay Demo
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE GRID -->
+
+            <div class="services-card">
+
+                <button data-service="airtime">
+                    <span>📱</span>
+                    <b>Airtime</b>
+                </button>
+
+                <button data-service="data">
+                    <span>📶</span>
+                    <b>Data</b>
+                </button>
+
+                <button data-service="betting">
+                    <span>⚽</span>
+                    <b>Betting</b>
+                </button>
+
+                <button data-service="tv">
+                    <span>📺</span>
+                    <b>TV</b>
+                </button>
+
+                <button data-service="safebox">
+                    <span>🔐</span>
+                    <b>SafeBox</b>
+                </button>
+
+                <button data-service="loan">
+                    <span>💰</span>
+                    <b>Loan</b>
+                </button>
+
+                <button data-service="invitation">
+                    <span>🎁</span>
+                    <b>Invitation</b>
+                </button>
+
+                <button data-service="more">
+                    <span>➕</span>
+                    <b>More</b>
+                </button>
+
+            </div>
+
+
+            <!-- SAVINGS -->
+
+            <div class="saving-card">
+
+                <div class="saving-header">
+                    <h2>Grow your savings</h2>
+                    <span>🎁</span>
+                </div>
+
+                <div class="saving-content">
+
+                    <div class="saving-image">
+                        💰
+                    </div>
+
+                    <div>
+                        <h2>Effortless saving</h2>
+                        <p>
+                            Stay disciplined & grow your wealth easily.
+                        </p>
+                    </div>
+
+                    <button id="saveBtn">
+                        Save
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             REWARDS PAGE
+        ================================================= -->
+
+        <section id="rewardsPage" class="page">
+
+            <div class="page-title">
+                <h1>Rewards</h1>
+                <p>Earn rewards while using this demo app.</p>
+            </div>
+
+
+            <div class="reward-points-card">
+
+                <span>🏆</span>
+
+                <div>
+                    <small>Reward Points</small>
+                    <h1 id="rewardPoints">0</h1>
+                </div>
+
+            </div>
+
+
+            <div class="reward-item">
+                <span>🎁</span>
+
+                <div>
+                    <h3>Daily Login</h3>
+                    <p>Earn 10 points every day.</p>
+                </div>
+
+                <button class="small-btn" onclick="claimReward()">
+                    Claim
+                </button>
+            </div>
+
+
+            <div class="reward-item">
+                <span>💳</span>
+
+                <div>
+                    <h3>Make a Transaction</h3>
+                    <p>Earn points after demo transactions.</p>
+                </div>
+            </div>
+
+
+            <div class="reward-item">
+                <span>👥</span>
+
+                <div>
+                    <h3>Invite Friends</h3>
+                    <p>Share your demo referral code.</p>
+                </div>
+
+                <button class="small-btn" id="copyReferral">
+                    Copy
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FINANCE PAGE
+        ================================================= -->
+
+        <section id="financePage" class="page">
+
+            <div class="page-title">
+                <h1>Finance</h1>
+                <p>Manage your savings and financial tools.</p>
+            </div>
+
+
+            <div class="finance-card">
+
+                <span>💰</span>
+
+                <div>
+                    <small>Total Savings</small>
+                    <h1 id="savingsAmount">₦0.00</h1>
+                </div>
+
+            </div>
+
+
+            <div class="finance-grid">
+
+                <button data-service="safebox">
+                    🔐
+                    <b>SafeBox</b>
+                </button>
+
+                <button data-service="loan">
+                    💵
+                    <b>Loan</b>
+                </button>
+
+                <button id="saveBtn2">
+                    📈
+                    <b>Save Money</b>
+                </button>
+
+                <button>
+                    📊
+                    <b>Finance Tips</b>
+                </button>
+
+            </div>
+
+
+            <div class="finance-info">
+                <h2>Smart Saving</h2>
+                
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CARDS PAGE
+        ================================================= -->
+
+        <section id="cardsPage" class="page">
+
+            <div class="page-title">
+                <h1>Cards</h1>
+                <p>Your demo virtual card.</p>
+            </div>
+
+
+            <div class="virtual-card">
+
+                <div class="card-top">
+                    <strong>OPAY DEMO</strong>
+                    <span>💳</span>
+                </div>
+
+                <div class="chip">
+                    ▰
+                </div>
+
+                <h2>
+                    5399  ••••  ••••  4821
+                </h2>
+
+                <div class="card-bottom">
+
+                    <span>
+                        DEMO USER
+                    </span>
+
+                    <span>
+                        12/30
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button class="primary-btn" id="createCardBtn">
+                Create Demo Card
+            </button>
+
+
+            <div class="card-notice">
+               
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ME PAGE
+        ================================================= -->
+
+        <section id="mePage" class="page">
+
+            <div class="profile-header">
+
+                <div class="large-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <h1 id="profileName">
+                    User
+                </h1>
+
+                <p id="profilePhone">
+                    08000000000
+                </p>
+
+                <div class="account-number">
+                    Account No:
+                    <strong id="accountNumber">
+                        0000000000
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="settings-list">
+
+                <button id="profileBtn">
+                    <span>👤</span>
+                    <div>
+                        <b>Personal Information</b>
+                        <small>View your account details</small>
+                    </div>
+                    <span>›</span>
+                </button>
+
+
+                <button id="darkModeBtn">
+                    <span>🌙</span>
+                    <div>
+                        <b>Dark Mode</b>
+                        <small>Change app appearance</small>
+                    </div>
+                    <span>›</span>
+                </button>
+
+
+                <button id="securityBtn">
+                    <span>🔐</span>
+                    <div>
+                        <b>Security</b>
+                        <small>PIN and account security</small>
+                    </div>
+                    <span>›</span>
+                </button>
+
+
+                <button id="aboutBtn">
+                    <span>ℹ️</span>
+                    <div>
+                        <b>About</b>
+                        <small>School project information</small>
+                    </div>
+                    <span>›</span>
+                </button>
+
+
+                <button id="logoutBtn" class="logout">
+                    <span>🚪</span>
+                    <div>
+                        <b>Logout</b>
+                        <small>Sign out of this demo account</small>
+                    </div>
+                    <span>›</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TRANSACTION HISTORY
+        ================================================= -->
+
+        <section id="historyPage" class="page">
+
+            <div class="page-title">
+
+                <button class="back-btn" id="historyBack">
+                    ←
+                </button>
+
+                <div>
+                    <h1>Transaction History</h1>
+                    <p>Your recent activities</p>
+                </div>
+
+            </div>
+
+
+            <div id="transactionList" class="transaction-list">
+            </div>
+
+        </section>
+
+
+    </section>
+
+
+    <!-- =================================================
+         BOTTOM NAVIGATION
+    ================================================= -->
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" data-page="homePage">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-item" data-page="rewardsPage">
+            <span>🎁</span>
+            <small>Rewards</small>
+        </button>
+
+        <button class="nav-item" data-page="financePage">
+            <span>📈</span>
+            <small>Finance</small>
+        </button>
+
+        <button class="nav-item" data-page="cardsPage">
+            <span>💳</span>
+            <small>Cards</small>
+        </button>
+
+        <button class="nav-item" data-page="mePage">
+            <span>●</span>
+            <small>Me</small>
+        </button>
+
+    </nav>
+
+</main>
+
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div id="modalOverlay" class="modal-overlay hidden">
+
+    <div class="modal">
+
+        <button class="close-modal" id="closeModal">
+            ×
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+    Success
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
